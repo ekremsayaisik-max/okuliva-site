@@ -1,0 +1,24 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Okuliva | Sınav Kâğıdı</title><link rel="stylesheet" href="./style.css"><meta name="robots" content="noindex"><script src="../auth-config.js" defer></script><script src="./teacher-access.mjs" type="module"></script></head>
+<body><section id="teacherLogin" class="teacher-login" aria-labelledby="teacherLoginTitle">
+<h1 id="teacherLoginTitle">Öğretmen Girişi</h1>
+<p>Okuliva hesabınızla sınav kâğıdı hazırlayın.</p>
+<form id="teacherLoginForm">
+<label>Kullanıcı adı veya e-posta<input name="username" autocomplete="username" required></label>
+<label>Şifre<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit" class="primary" disabled>Giriş Yap</button>
+</form>
+<p id="teacherLoginStatus" role="status">Oturum kontrol ediliyor…</p>
+</section>
+<div id="examWorkspace" hidden><header><div class="brand"><span aria-hidden="true">O</span> Okuliva</div><div class="preview-actions"><label class="upload" for="files">PDF Ekle</label><button id="teacherSignOut">Çıkış</button></div><input id="files" type="file" accept="application/pdf,.pdf" multiple hidden></header>
+<main><h1>Sınav Kâğıdı</h1><p class="intro">PDF’deki soruları işaretleyin, sıralayın ve sınavınızı indirin.</p><div id="notice" role="status"></div>
+<div class="layout"><section aria-label="PDF önizleme"><div class="toolbar"><select id="sources" aria-label="PDF dosyası"></select><div class="pagination"><button id="prev" aria-label="Önceki sayfa">‹</button><span id="counter"></span><button id="next" aria-label="Sonraki sayfa">›</button></div></div><div id="viewer"><div id="paper"><canvas id="page"></canvas><div id="marks"></div></div></div></section>
+<aside><div class="sideHead"><h2>Seçilen Sorular</h2><span id="count">0</span></div><p id="empty">PDF’deki soru kutularına tik atarak başlayın.</p><ol id="chosen"></ol><div class="options"><label for="title">Sınav başlığı</label><input id="title" maxlength="100" value="6. Sınıf Matematik Sınavı"><label for="spacing">Soru aralığı</label><select id="spacing"><option value="50">Normal</option><option value="78">Geniş</option></select><button id="previewOpen" class="preview-open" disabled>Sınavı Önizle</button><button id="generate" class="primary" disabled>Sınavı Oluştur ve İndir</button></div></aside></div></main>
+<dialog id="preview" aria-labelledby="previewTitle">
+  <div class="preview-toolbar">
+    <div><h2 id="previewTitle">Sınav Önizleme</h2><p id="previewSummary" role="status"></p></div>
+    <div class="preview-actions"><button id="previewClose">Seçime Dön</button><button id="previewDownload" class="primary" disabled>PDF İndir</button></div>
+  </div>
+  <p class="preview-hint">Soruları kâğıt üzerinde sürükleyin veya ↑ ve ↓ düğmeleriyle taşıyın.</p>
+  <div id="previewError" role="status"></div>
+  <div id="previewSheets"></div>
+</dialog></div></body></html>
